@@ -1,0 +1,67 @@
+common:
+#RS LiDar
+    lid_topic: "/livox/lidar"
+    imu_topic: "/livox/imu"
+#    imu_topic: "/imu/data"
+#    imu_topic: "/yesense_imu/imu/data"
+    gnss_topic: "/rtk_pos_raw"
+    gnss_heading_topic: "/rtk_heading_raw"
+    time_sync_en: false         # ONLY turn on when external time synchronization is really not possible
+    
+preprocess:
+    lidar_type: 1                # 1 for Livox serials LiDAR, 2 for Velodyne LiDAR, 3 for ouster LiDAR, 4 RS
+    scan_line: 6
+    scan_rate: 10                # only need to be set for velodyne, unit: Hz,
+    blind: 0.8
+
+mapping:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    fov_degree:    90
+    det_range:     40 #40
+    extrinsic_est_en:  false      # true: enable the online estimation of IMU-LiDAR extrinsic,
+    extrinsic_T: [ -0.12, 0, -0.00162]    # change 
+    extrinsic_R: [ 1, 0, 0,
+                   0, 1, 0,
+                   0, 0, 1]
+    rtk2Lidar_T: [-0.231, -0.200, 0.4012]
+
+publish:
+    path_en:  true
+    scan_publish_en:  true       # false: close all the point cloud output
+    dense_publish_en: true       # false: low down the points number in a global-frame point clouds scan.
+    scan_bodyframe_pub_en: true  # true: output the point cloud scans in IMU-body-frame
+
+surroundingkeyframeAddingDistThreshold: 1.0
+surroundingkeyframeAddingAngleThreshold: 0.2
+
+globalMapVisualizationSearchRadius: 50.0
+globalMapVisualizationPoseDensity: 0.5 #2.0
+globalMapVisualizationLeafSize: 0.4
+
+# Loop closure
+loopClosureEnableFlag: true
+loopClosureFrequency: 1.0
+historyKeyframeSearchRadius: 20.0
+historyKeyframeSearchTimeDiff: 30.0
+historyKeyframeFitnessScore: 0.3
+historyKeyframeSearchNum: 25
+mappingSurfLeafSize: 0.2
+
+# GPS Settings
+usertk: true
+use_rtk_heading: false
+gpsCovThreshold: 0.2
+poseCovThreshold: 0.01
+useGpsElevation: true
+
+useleg: false
+
+numberOfCores: 2
+recontructKdTree: true
+savemappath: "/home/firefly/na_mapping_Lslidar/src/na_mapping/PCD/cloud_map.pcd"
+saveposepath: "/home/firefly/na_mapping_Lslidar/src/na_mapping/PCD/pose.txt"
+
+
